@@ -16,17 +16,10 @@ public class StatementPrinter {
         this.plays = plays;
     }
 
-    public Invoice getInvoice() {
-        return invoice;
-    }
-
-    public Map<String, Play> getPlays() {
-        return plays;
-    }
     /**
      * Returns a formatted statement of the invoice associated with this printer.
+     * This method never returns null.
      * @return the formatted statement
-     * @null this method may return null if formatting fails.
      * @throws IllegalArgumentException if one of the play types is not known
      */
 
