@@ -25,24 +25,33 @@ public class StatementPrinter {
      */
 
     public String statement() throws IllegalArgumentException {
-        int totalAmount = 0;
-        int volumeCredits = 0;
+
         final String input = "Statement for " + invoice.getCustomer() + System.lineSeparator();
         final StringBuilder result = new StringBuilder(input);
-
         for (Performance p : invoice.getPerformances()) {
-
-            // add volume credits
-            volumeCredits += getVolumeCredits(p);
-
             // print line for this order
             final String str = "  %s: %s (%s seats)%n";
             result.append(String.format(str, getPlay(p).getName(), usd(getAmount(p)), p.getAudience()));
+        }
+
+        result.append(String.format("Amount owed is %s%n", usd(getTotalAmount(0))));
+        result.append(String.format("You earned %s credits%n", getTotalVolumeCredits(0)));
+        return result.toString();
+    }
+
+    private int getTotalAmount(int totalAmount) {
+        for (Performance p : invoice.getPerformances()) {
             totalAmount += getAmount(p);
         }
-        result.append(String.format("Amount owed is %s%n", usd(totalAmount)));
-        result.append(String.format("You earned %s credits%n", volumeCredits));
-        return result.toString();
+        return totalAmount;
+    }
+
+    private int getTotalVolumeCredits(int volumeCredits) {
+        for (Performance p : invoice.getPerformances()) {
+            // add volume credits
+            volumeCredits += getVolumeCredits(p);
+        }
+        return volumeCredits;
     }
 
     private static String usd(int totalAmount) {

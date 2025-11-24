@@ -1,3 +1,5 @@
+4aab346 Task 2.3, updated log for refactoring
+d18a3b1 Task 2.2: refactor volume credits
 26111d2 Task 2.1, updated log for refactoring
 c4b9b62 Task 2.1: updated log for refactoring step
 ac6e546 Task 1.2: updated log.txt
