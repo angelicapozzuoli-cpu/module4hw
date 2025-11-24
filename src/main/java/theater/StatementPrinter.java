@@ -30,23 +30,23 @@ public class StatementPrinter {
         final String input = "Statement for " + invoice.getCustomer() + System.lineSeparator();
         final StringBuilder result = new StringBuilder(input);
 
-        final NumberFormat frmt = NumberFormat.getCurrencyInstance(Locale.US);
-
         for (Performance p : invoice.getPerformances()) {
 
             // add volume credits
             volumeCredits += getVolumeCredits(p);
 
             // print line for this order
-            final int percent = Constants.PERCENT_FACTOR;
             final String str = "  %s: %s (%s seats)%n";
-            final int num = getAmount(p) / percent;
-            result.append(String.format(str, getPlay(p).getName(), frmt.format(num), p.getAudience()));
+            result.append(String.format(str, getPlay(p).getName(), usd(getAmount(p)), p.getAudience()));
             totalAmount += getAmount(p);
         }
-        result.append(String.format("Amount owed is %s%n", frmt.format(totalAmount / Constants.PERCENT_FACTOR)));
+        result.append(String.format("Amount owed is %s%n", usd(totalAmount)));
         result.append(String.format("You earned %s credits%n", volumeCredits));
         return result.toString();
+    }
+
+    private static String usd(int totalAmount) {
+        return NumberFormat.getCurrencyInstance(Locale.US).format(totalAmount / Constants.PERCENT_FACTOR);
     }
 
     private int getVolumeCredits(Performance performance) {
