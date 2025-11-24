@@ -8,8 +8,8 @@ import java.util.Map;
  * This class generates a statement for a given invoice of performances.
  */
 public class StatementPrinter {
-    private Invoice invoice;
-    private Map<String, Play> plays;
+    private final Invoice invoice;
+    private final Map<String, Play> plays;
 
     public StatementPrinter(Invoice invoice, Map<String, Play> plays) {
         this.invoice = invoice;
@@ -23,13 +23,13 @@ public class StatementPrinter {
     public Map<String, Play> getPlays() {
         return plays;
     }
-
     /**
      * Returns a formatted statement of the invoice associated with this printer.
      * @return the formatted statement
      * @null this method may return null if formatting fails.
      * @throws IllegalArgumentException if one of the play types is not known
      */
+
     public String statement() throws IllegalArgumentException {
         int totalAmount = 0;
         int volumeCredits = 0;
