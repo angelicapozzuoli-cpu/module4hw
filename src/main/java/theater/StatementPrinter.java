@@ -40,18 +40,20 @@ public class StatementPrinter {
     }
 
     private int getTotalAmount(int totalAmount) {
+        int rslt = totalAmount;
         for (Performance p : invoice.getPerformances()) {
-            totalAmount += getAmount(p);
+            rslt += getAmount(p);
         }
-        return totalAmount;
+        return rslt;
     }
 
     private int getTotalVolumeCredits(int volumeCredits) {
+        int rslt = volumeCredits;
         for (Performance p : invoice.getPerformances()) {
             // add volume credits
-            volumeCredits += getVolumeCredits(p);
+            rslt += getVolumeCredits(p);
         }
-        return volumeCredits;
+        return rslt;
     }
 
     private static String usd(int totalAmount) {
